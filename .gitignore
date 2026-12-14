@@ -1,0 +1,16 @@
+/runtime/
+/db/data/
+/db/backups/
+/db/*.pid
+/db/*.sock
+/db/seed-imported
+/logs/
+/server/out/
+/server/sources.txt
+/server/backupsql/
+/server/backupsrc/
+/server/data/item_bg_temp.rar
+/server/data/config/data_base.properties.bak
+*.log
+
+/server.pid
