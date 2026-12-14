@@ -543,7 +543,9 @@ public class Service {
             if (rs.first()) {
                 sendThongBaoOK((MySession) session, "Tài khoản đã tồn tại");
             } else {
-                ConnectDB.executeUpdate("insert into account (username,password) values(?,?)", user, pass);
+                ConnectDB.executeUpdate(
+                        "insert into account (username,password,active,vetuan,vethang,vethang_expire,vetuan_expire) values(?,?,1,0,0,0,0)",
+                        user, pass);
                 sendThongBaoOK((MySession) session, "Đăng ký tài khoản thành công!");
             }
             rs.dispose();
