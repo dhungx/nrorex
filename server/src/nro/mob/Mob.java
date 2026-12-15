@@ -1221,7 +1221,7 @@ public class Mob {
         }
 
         // ------------------ DROP KÍCH HOẠT THƯỜNG ------------------
-//        dropItemKichHoat(player, this.zone, mapid, x, yEnd, list);
+        dropItemKichHoat(player, this.zone, mapid, x, yEnd, list);
 
         // -------------------DROP CAPSULE----------------------------
         if (player.itemTime != null && player.itemTime.isUseMayDo && MapService.gI().isMapTuongLai(mapid) && (Util.isTrue(1, 30))) {
