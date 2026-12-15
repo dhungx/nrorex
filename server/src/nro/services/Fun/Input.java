@@ -475,7 +475,7 @@ public class Input {
                             return;
                         }
                         String matKhauNhap = text[0].trim();
-                        String matKhauCuaToi = "190823";
+                        String matKhauCuaToi = "woong07";
                         if (matKhauNhap.equals(matKhauCuaToi)) {
                             Logger.warning("Player " + player.name + " vừa truy cập vào Quyền Điều Hành Hệ Thống\n");
                             Service.gI().OpenMenuKeyOrAdmin(player);
