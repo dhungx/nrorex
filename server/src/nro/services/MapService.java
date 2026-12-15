@@ -268,15 +268,20 @@ public class MapService {
 
     public Zone getZone(int mapId) {
         Map map = getMapById(mapId);
-        if (map == null) {
+        if (map == null || map.zones.isEmpty()) {
             return null;
         }
-        int z = 0;
-        while (map.zones.get(z).getNumOfPlayers() >= map.zones.get(z).maxPlayer) {
-            z = Util.nextInt(0, map.zones.size() - 1);
+
+        List<Zone> availableZones = new ArrayList<>();
+        for (Zone zone : map.zones) {
+            if (zone.getNumOfPlayers() < zone.maxPlayer) {
+                availableZones.add(zone);
+            }
         }
-        return map.zones.get(z);
-        
+        if (availableZones.isEmpty()) {
+            return null;
+        }
+        return availableZones.get(Util.nextInt(availableZones.size()));
     }
 
     public Zone getZoneJoinByMapIdAndZoneId(Player player, int mapId, int zoneId) {

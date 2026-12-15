@@ -1106,15 +1106,20 @@ public class ChangeMapService {
         if (MapService.gI().isMapOffline(player.zone.map.mapId) || MapService.gI().isMapBangHoi(player.zone.map.mapId)) {
             return getZoneJoinByMapIdAndZoneId(player, mapId, 0);
         }
-        Zone mapJoin = null;
         Map map = getMapById(mapId);
+        if (map == null || map.zones.isEmpty()) {
+            return null;
+        }
+        List<Zone> availableZones = new ArrayList<>();
         for (Zone zone : map.zones) {
             if (zone.getNumOfPlayers() < Zone.PLAYERS_TIEU_CHUAN_TRONG_MAP) {
-                mapJoin = zone;
-                break;
+                availableZones.add(zone);
             }
         }
-        return mapJoin;
+        if (availableZones.isEmpty()) {
+            return null;
+        }
+        return availableZones.get(Util.nextInt(availableZones.size()));
     }
 
     public Zone getZoneJoinByMapIdAndZoneId(Player player, int mapId, int zoneId) {

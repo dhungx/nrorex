@@ -35,7 +35,7 @@ fi
 if [[ ! -f "$SERVER/out/.compiled" ]] || find "$SERVER/src" -name '*.java' -newer "$SERVER/out/.compiled" -print -quit | grep -q .; then
   echo 'Compiling the game server...'
   mkdir -p "$SERVER/out"
-  find "$SERVER/src" -name '*.java' -print > "$SERVER/sources.txt"
+  (cd "$SERVER" && find src -name '*.java' -print > sources.txt)
   (cd "$SERVER" && "$ROOT/runtime/java/bin/javac" -encoding UTF-8 -cp 'lib/*' -d out @sources.txt) || { echo 'Compile failed; see the messages above.'; exit 1; }
   touch "$SERVER/out/.compiled"
 fi
