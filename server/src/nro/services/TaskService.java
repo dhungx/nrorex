@@ -619,7 +619,7 @@ public class TaskService {
                                 list.add(pl);
                             }
                         }
-                        if (list.size() >= NMEMBER_DO_TASK_TOGETHER) {
+                        if (list.size() >= 2) {
                             for (Player pl : list) {
                                 switch (mob.tempId) {
                                     case ConstMob.HEO_RUNG:
@@ -647,7 +647,7 @@ public class TaskService {
                                 list.add(pl);
                             }
                         }
-                        if (list.size() >= NMEMBER_DO_TASK_TOGETHER) {
+                        if (list.size() >= 2) {
                             for (Player pl : list) {
                                 switch (mob.tempId) {
                                     case ConstMob.BULON:
@@ -688,10 +688,13 @@ public class TaskService {
                 case ConstMob.THAN_LAN_XANH:
                     doneTask(player, ConstTask.TASK_20_5);
                     break;
+                case ConstMob.XEN_CON_CAP_8:
+                    // Nhiệm vụ cốt truyện 700 Xên cấp 8 tính cả khi người chơi không có bang.
+                    doneTask(player, ConstTask.TASK_28_4);
+                    break;
                 case ConstMob.XEN_CON_CAP_1:
                 case ConstMob.XEN_CON_CAP_3:
                 case ConstMob.XEN_CON_CAP_5:
-                case ConstMob.XEN_CON_CAP_8:
                     if (player.clan != null) {
                         List<Player> list = new ArrayList<>();
                         List<Player> playersMap = player.zone.getPlayers();
@@ -712,13 +715,11 @@ public class TaskService {
                                     case ConstMob.XEN_CON_CAP_5:
                                         doneTask(player, ConstTask.TASK_27_4);
                                         break;
-                                    case ConstMob.XEN_CON_CAP_8:
-                                        doneTask(player, ConstTask.TASK_28_4);
-                                        break;
                                 }
                             }
                         }
                     }
+                    break;
                     case ConstMob.CABIRA:
                     doneTask(player, ConstTask.TASK_31_5);
                     break;
