@@ -1691,6 +1691,7 @@ public class BossesData {
                 "|-1|Ta không tin chuyện này sẽ xảy ra!!",
                 "|-1|Đồ khốn kiếp!! Rồi ngươi sẽ phải trả giá"
             }, //text chat 3
+            REST_10_M,
             TypeAppear.ANOTHER_LEVEL
     );
     public static final BossData SIEU_BO_HUNG_1 = new BossData(
