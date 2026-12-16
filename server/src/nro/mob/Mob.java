@@ -1458,33 +1458,8 @@ public class Mob {
     }
 
     private void dropItemKichHoat(Player player, Zone zone, int mapid, int x, int yEnd, List<ItemMap> list) {
-        int mayMan = 10;
-        if (player.isActive()) {
-            mayMan += 20;
-        }
-        if (player.itemTime != null && player.itemTime.isUseCoBonLa) {
-            mayMan += 70;
-        }
-        if (player.nPoint != null && player.nPoint.tlMayman > 0) {
-            mayMan += player.nPoint.tlMayman;
-        }
-        if (mayMan > 500) {
-            mayMan = 500;
-        }
-        int fullRate, lowRate;
-        if (MapService.gI().isMapUpSKH(mapid)) {
-            fullRate = 30_000 * 3;
-            lowRate = 15_000 * 3;
-        } else if (MapService.gI().isMapRiengTu(mapid)) {
-            fullRate = 35_000 * 3;
-            lowRate = 18_000 * 3;
-        } else {
-            return;
-        }
-        if (Util.isTrue(mayMan, fullRate - powerDropActiveSet(player))) {
+        if (MapService.gI().isMapUpSKH(mapid) && Util.isTrue(1, 12_500)) {
             list.add(createItemKichHoat(zone, player, x, yEnd, true));
-        } else if (Util.isTrue(mayMan, lowRate - powerDropActiveSet(player))) {
-            list.add(createItemKichHoat(zone, player, x, yEnd, false));
         }
     }
 
