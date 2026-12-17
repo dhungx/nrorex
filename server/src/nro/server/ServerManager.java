@@ -96,7 +96,6 @@ import nro.map.TreasureUnderSea.TopTreasureUnderSea;
 import nro.map.WorldMartialArtsTournament.WorldMartialArtsTournamentManager;
 import nro.minigame.ChonAiDay;
 import nro.minigame.MiniGame;
-import nro.minigame.TaiXiu;
 import nro.pariry.pariryManager;
 import nro.services.Service;
 
@@ -406,10 +405,9 @@ public class ServerManager {
 
     private void startMiniGames() {
         ChonAiDay.gI().lastTimeEnd = System.currentTimeMillis() + 300000;
-        TaiXiu.gI().lastTimeEnd = System.currentTimeMillis() + 50000;
         MiniGame.gI().MiniGame_S1.activate(1000);
 
-        Logger.system("MINIGAME", "Đã bật Chọn Ai Đây, Tài Xỉu, MiniGame_S1");
+        Logger.system("MINIGAME", "Đã bật Chọn Ai Đây, MiniGame_S1");
     }
 
     private void startBakeCakeEvent() {
@@ -434,7 +432,6 @@ public class ServerManager {
         new Thread(DeathOrAliveArenaManager.gI(), "Update Võ Đài Sinh Tử").start();
         new Thread(ChonAiDay.gI(), "Thread CAD").start();
         new Thread(NgocRongNamec.gI(), "Update NRNM").start();
-        new Thread(TaiXiu.gI(), "Thread TaiXiu").start();
         new Thread(AutoMaintenance.gI(), "Thread Auto bảo trì tự động").start();
         new Thread(pariryManager.gI(), "Thread Pariry").start();
 

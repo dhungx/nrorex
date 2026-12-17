@@ -579,9 +579,7 @@ public class Player implements Runnable {
     public boolean firstJoinBDKB;
     public long lastimeJoinBDKB;
 
-    public int goldTai;
     public long last_time_dd;
-    public int goldXiu;
     public boolean beforeDispose;
 
     public byte ErrorMap = 0;

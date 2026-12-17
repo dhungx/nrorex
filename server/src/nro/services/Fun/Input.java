@@ -43,7 +43,6 @@ import nro.clan.ClanService;
 import nro.minigame.MiniGame;
 import nro.pariry.PariryServices;
 import models.Item.ItemOption;
-import nro.minigame.TaiXiu;
 import jbcd.CrisResultSet;
 import jbcd.data.DatabaseUpdater;
 import nro.bot.BotManager;
@@ -89,8 +88,6 @@ public class Input {
 
     public static final int SEND_ITEM_OP = 513;
     public static final int SEND_ITEM_SKH = 514;
-    public static final int XIU_MD5 = 5164;
-    public static final int TAI_MD5 = 5165;
     
 
     public static final int LOA_TO_THE_GIOI = 2005;
@@ -980,99 +977,6 @@ public class Input {
                     }
                     break;
                 }
-                case TAI_MD5: {
-                    try {
-                        if ((TaiXiu.gI().lastTimeEnd - System.currentTimeMillis()) <= 5_000) {
-                            Service.getInstance().sendThongBao(player, "Đã quá thời gian đặt cược, không để thực hiện!");
-                            return;
-                        }
-                        if (text.length == 0) {
-                            Service.gI().sendThongBao(player, "Vui lòng nhập số lượng cược.");
-                            return;
-                        }
-                        int soluong = Integer.parseInt(text[0].trim());
-                        if (soluong <= 0) {
-                            Service.gI().sendThongBao(player, "Không thể cược số âm hoặc bằng 0.");
-                            return;
-                        }
-                        if (soluong < 10 || soluong > 1_000_000) {
-                            Service.gI().sendThongBao(player, "Cược ít nhất 10 - nhiều nhất 1.000.000 Thỏi Vàng");
-                            return;
-                        }
-                        Item ThoiVang = InventoryService.gI().findItemBag(player, 457);
-                        if (ThoiVang == null) {
-                            Service.gI().sendThongBao(player, "Bạn không có Thỏi Vàng để chơi.");
-                            return;
-                        }
-                        if (ThoiVang.quantity < soluong) {
-                            Service.gI().sendThongBao(player, "Bạn không đủ Thỏi Vàng để chơi.");
-                            return;
-                        }
-                        // Trừ thỏi vàng
-                        InventoryService.gI().subQuantityItemsBag(player, ThoiVang, soluong);
-                        player.goldTai += soluong;
-                        TaiXiu.gI().goldTai += soluong;
-                        // Thông báo và cập nhật
-                        Service.gI().sendThongBao(player, "Bạn đã đặt " + Util.format(soluong) + " Thỏi Vàng vào TÀI");
-                        TaiXiu.gI().addPlayerTai(player);
-                        InventoryService.gI().sendItemBag(player);
-                        Service.getInstance().sendMoney(player);
-//                        PlayerDAO.updatePlayer(player);
-                    } catch (NumberFormatException e) {
-                        Service.gI().sendThongBao(player, "Số lượng cược không hợp lệ.");
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                        Service.gI().sendThongBao(player, "Có lỗi xảy ra khi đặt cược.");
-                    }
-                    break;
-                }
-                case XIU_MD5: {
-                    try {
-                        if ((TaiXiu.gI().lastTimeEnd - System.currentTimeMillis()) <= 5_000) {
-                            Service.getInstance().sendThongBao(player, "Đã quá thời gian đặt cược, không để thực hiện!");
-                            return;
-                        }
-                        if (text.length == 0) {
-                            Service.gI().sendThongBao(player, "Vui lòng nhập số lượng cược.");
-                            return;
-                        }
-                        int soluong = Integer.parseInt(text[0].trim());
-                        if (soluong <= 0) {
-                            Service.gI().sendThongBao(player, "Không thể cược số âm hoặc bằng 0.");
-                            return;
-                        }
-                        if (soluong < 10 || soluong > 1_000_000) {
-                            Service.gI().sendThongBao(player, "Cược ít nhất 10 - nhiều nhất 1.000.000 Thỏi Vàng");
-                            return;
-                        }
-                        Item ThoiVang = InventoryService.gI().findItemBag(player, 457);
-                        if (ThoiVang == null) {
-                            Service.gI().sendThongBao(player, "Bạn không có Thỏi Vàng để chơi.");
-                            return;
-                        }
-                        if (ThoiVang.quantity < soluong) {
-                            Service.gI().sendThongBao(player, "Bạn không đủ Thỏi Vàng để chơi.");
-                            return;
-                        }
-                        // Trừ thỏi vàng
-                        InventoryService.gI().subQuantityItemsBag(player, ThoiVang, soluong);
-                        player.goldXiu += soluong;
-                        TaiXiu.gI().goldXiu += soluong;
-                        // Thông báo và cập nhật
-                        Service.gI().sendThongBao(player, "Bạn đã đặt " + Util.format(soluong) + " Thỏi Vàng vào XỈU");
-                        TaiXiu.gI().addPlayerXiu(player);
-                        InventoryService.gI().sendItemBag(player);
-                        Service.getInstance().sendMoney(player);
-//                        PlayerDAO.updatePlayer(player);
-                    } catch (NumberFormatException e) {
-                        Service.gI().sendThongBao(player, "Số lượng cược không hợp lệ.");
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                        Service.gI().sendThongBao(player, "Có lỗi xảy ra khi đặt cược.");
-                    }
-                    break;
-                }
-                //--------------------------------------------------------------
                 case BOTITEM:
                     int slot = Integer.parseInt(text[0]);
                     int idBan = Integer.parseInt(text[1]);
@@ -1638,13 +1542,6 @@ public class Input {
                 new SubInput("Id Item Trao Đổi", NUMERIC), new SubInput("Số Lượng Yêu Cầu Trao Đổi", NUMERIC));
     }
 
-    public void TAI_MD5(Player pl) {
-        createForm(pl, TAI_MD5, "Chọn số lượng Thỏi Vàng đặt TÀI", new SubInput("Số Thỏi Vàng cược", ANY));//????
-    }
-
-    public void XIU_MD5(Player pl) {
-        createForm(pl, XIU_MD5, "Chọn số lượng Thỏi Vàng đặt XỈU", new SubInput("Số Thỏi Vàng cược", ANY));//????
-    }
     public void createFormQDXu(Player pl) {
         createForm(pl, QUY_DOI_XU_VANG, "ĐỔI XU VÀNG", new SubInput("Nhập số lượng muốn đổi", NUMERIC));
     }

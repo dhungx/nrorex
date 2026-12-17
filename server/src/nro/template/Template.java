@@ -2,32 +2,6 @@ package nro.template;
 
 public class Template {
    
-    public static class TaiXiuMD5Data {
-
-        public long playerId;
-        public long tai;
-        public long xiu;
-
-        public TaiXiuMD5Data(long playerId, long tai, long xiu) {
-            this.playerId = playerId;
-            this.tai = tai;
-            this.xiu = xiu;
-        }
-    }
-
-    public static class TaiXiuData {
-
-        public long playerId;
-        public long tai;
-        public long xiu;
-
-        public TaiXiuData(long playerId, long tai, long xiu) {
-            this.playerId = playerId;
-            this.tai = tai;
-            this.xiu = xiu;
-        }
-    }
-
     public static class XocDiaData {
 
         public long playerId;

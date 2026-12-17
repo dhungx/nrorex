@@ -1728,8 +1728,6 @@ public class NpcFactory {
                     return new QuyLaoKame(mapId, status, cx, cy, tempId, avatar);
                 case ConstNpc.MR_POPO:
                     return new MrPoPo(mapId, status, cx, cy, tempId, avatar);
-                case ConstNpc.MEO_DO_DEN:
-                    return new ChanLe(mapId, status, cx, cy, tempId, avatar);
                 case ConstNpc.TRUONG_LAO_GURU:
                     return new TruongLaoGuru(mapId, status, cx, cy, tempId, avatar);
                 case ConstNpc.VUA_VEGETA:

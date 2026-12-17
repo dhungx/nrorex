@@ -12087,26 +12087,6 @@ INSERT INTO `tab_shop` (`id`, `shop_id`, `NAME`) VALUES
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `tai_xiu`
---
-
-CREATE TABLE `tai_xiu` (
-  `id` int(11) NOT NULL,
-  `number_1` int(11) NOT NULL DEFAULT 0,
-  `number_2` int(11) NOT NULL DEFAULT 0,
-  `number_3` int(11) NOT NULL DEFAULT 0,
-  `result` tinyint(1) NOT NULL DEFAULT 0,
-  `time` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
-
---
--- Đang đổ dữ liệu cho bảng `tai_xiu`
---
-
-
--- --------------------------------------------------------
-
---
 -- Cấu trúc bảng cho bảng `task_badges_template`
 --
 
@@ -12837,12 +12817,6 @@ ALTER TABLE `tab_shop`
   ADD KEY `shop_id` (`shop_id`) USING BTREE;
 
 --
--- Chỉ mục cho bảng `tai_xiu`
---
-ALTER TABLE `tai_xiu`
-  ADD PRIMARY KEY (`id`) USING BTREE;
-
---
 -- Chỉ mục cho bảng `task_badges_template`
 --
 ALTER TABLE `task_badges_template`
@@ -13117,12 +13091,6 @@ ALTER TABLE `shop_ky_gui`
 --
 ALTER TABLE `tab_shop`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=95;
-
---
--- AUTO_INCREMENT cho bảng `tai_xiu`
---
-ALTER TABLE `tai_xiu`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=278597;
 
 --
 -- AUTO_INCREMENT cho bảng `task_badges_template`
