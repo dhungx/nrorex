@@ -26,6 +26,8 @@ public class MySession extends Session {
 
     private static final Map<String, AntiLogin> ANTILOGIN = new HashMap<>();
     private static final Map<String, Object> LOGIN_LOCKS = new HashMap<>();
+    private static final Map<String, Object> IP_LOGIN_LOCKS = new HashMap<>();
+    private static final int MAX_ACCOUNTS_PER_IP = 5;
 
     public Player player;
 
@@ -106,6 +108,17 @@ public class MySession extends Session {
         }
     }
 
+    private static Object getIpLoginLock(String ipAddress) {
+        synchronized (IP_LOGIN_LOCKS) {
+            Object lock = IP_LOGIN_LOCKS.get(ipAddress);
+            if (lock == null) {
+                lock = new Object();
+                IP_LOGIN_LOCKS.put(ipAddress, lock);
+            }
+            return lock;
+        }
+    }
+
     @Override
     public void sendKey() throws Exception {
         super.sendKey();
@@ -128,6 +141,12 @@ public class MySession extends Session {
     }
 
     public void login(String username, String password) {
+        synchronized (getIpLoginLock(this.ipAddress)) {
+            loginWithIpLimit(username, password);
+        }
+    }
+
+    private void loginWithIpLimit(String username, String password) {
         if (username == null || password == null) {
             Service.gI().sendThongBaoOK(this, "Thông tin tài khoản hoặc mật khẩu không chính xác");
             Service.gI().sendLoginFail(this, false);
@@ -166,6 +185,12 @@ public class MySession extends Session {
         }
         if (this.player != null) {
             Service.gI().sendThongBaoOK(this, "Phiên đăng nhập này đã vào game rồi");
+            return;
+        }
+
+        if (Client.gI().getNumPlayersByIp(this.ipAddress) >= MAX_ACCOUNTS_PER_IP) {
+            Service.gI().sendThongBaoOK(this, "Mỗi địa chỉ IP chỉ được đăng nhập tối đa 5 tài khoản cùng lúc.");
+            Service.gI().sendLoginFail(this, false);
             return;
         }
 

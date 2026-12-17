@@ -142,6 +142,22 @@ public class Client implements Runnable {
         return true;
     }
 
+    public int getNumPlayersByIp(String ipAddress) {
+        if (ipAddress == null || ipAddress.isEmpty()) {
+            return 0;
+        }
+        synchronized (lock) {
+            int count = 0;
+            for (Player player : players) {
+                MySession session = player != null ? player.getSession() : null;
+                if (session != null && session.isConnected() && ipAddress.equals(session.ipAddress)) {
+                    count++;
+                }
+            }
+            return count;
+        }
+    }
+
     private void sendLoginOtherDeviceMessage(MySession session) {
         if (session == null) {
             return;
