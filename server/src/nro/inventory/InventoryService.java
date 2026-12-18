@@ -116,6 +116,7 @@ public class InventoryService {
                             if (itemGift.template.type == 12 || itemGift.template.type >= 0 && itemGift.template.type <= 5) {
                                 if (itemGift.template.id == 457) {
                                     itemGift.itemOptions.add(new ItemOption(30, 0));
+                                    itemGift.quantity = quantity;
                                     addItemBag(p, itemGift);
                                     sendItemBag(p);
                                 } else {

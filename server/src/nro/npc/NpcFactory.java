@@ -3354,11 +3354,11 @@ public class NpcFactory {
                                 break;
                             case 1:
                                 NpcService.gI().createMenuConMeo(player, ConstNpc.MENU_BUFF_SHOP, 24222, "|7|BUFF ADVANCED" + "\n"
-                                        + "|1|Buff 01: Buff VNĐ Vào Tài Khoản\n"
-                                        + "|1|Buff 02: Buff Item Không Có Chỉ Số\n"
-                                        + "|1|Buff 03: Buff Item Có Chỉ Số\n"
-                                        + "|1|Buff 04: Buff Item Sét Kích Hoạt\n"
-                                        + "|1|Buff 05: Buff Item Nhiều Option\n"
+                                        + "|1|Buff 01: Buff VNĐ vào tài khoản\n"
+                                        + "|1|Buff 02: Item thường (ID item + số lượng)\n"
+                                        + "|1|Buff 03: Item + 1 option (ID option + param)\n"
+                                        + "|1|Buff 04: Item SKH (ID SKH 127-135 + option phụ)\n"
+                                        + "|1|Buff 05: Item nhiều option (ID-Param, ngăn cách bằng v)\n"
                                         + "|2|Xin Mời Bạn Lựa Chọn!",
                                         "Buff 01", "Buff 02", "Buff 03", "Buff 04","Buff 05", "Đóng");
                                 break;

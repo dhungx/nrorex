@@ -1551,7 +1551,10 @@ public class Input {
     }
 
     public void createFormGiveItem(Player pl) {
-        createForm(pl, GIVE_IT, "Gửi vật phẩm", new SubInput("Tên Người Chơi", ANY), new SubInput("Id Item", ANY), new SubInput("Số lượng", ANY));
+        createForm(pl, GIVE_IT, "Buff vật phẩm thường: nhập tên nhân vật đang online, ID vật phẩm và số lượng.",
+                new SubInput("Tên nhân vật nhận", ANY),
+                new SubInput("ID vật phẩm (item_template)", NUMERIC),
+                new SubInput("Số lượng cần gửi", NUMERIC));
     }
 
     public void thuitem(Player pl) {
@@ -1560,7 +1563,12 @@ public class Input {
     }
 
     public void createFormGiveItemOption(Player pl) {
-        createForm(pl, GIVE_IT_OPTION, "Tặng vật phẩm", new SubInput("Tên", ANY), new SubInput("Id Item", ANY), new SubInput("ID OPTION", ANY), new SubInput("PARAM", ANY), new SubInput("Số lượng", ANY));
+        createForm(pl, GIVE_IT_OPTION, "Buff vật phẩm có 1 option: nhập ID option và param của option đó.",
+                new SubInput("Tên nhân vật nhận", ANY),
+                new SubInput("ID vật phẩm", NUMERIC),
+                new SubInput("ID option", NUMERIC),
+                new SubInput("Param option", NUMERIC),
+                new SubInput("Số lượng cần gửi", NUMERIC));
     }
 
     public void createFormBangHoi(Player pl) {
@@ -1720,22 +1728,28 @@ public class Input {
     }
 
     public void createFormSenditem1(Player pl) {
-        createForm(pl, SEND_ITEM_OP, "SEND Vật Phẩm Option",
-                new SubInput("Tên người chơi", ANY),
-                new SubInput("ID Trang Bị", NUMERIC),
-                new SubInput("String OptioniParamvOption2iParam2", NUMERIC),
-                new SubInput("Số lượng", NUMERIC));
+        createForm(pl, SEND_ITEM_OP, "Buff item nhiều option: mỗi option là IDiParam, ngăn cách bằng v. Ví dụ: 50i20v30i1.",
+                new SubInput("Tên nhân vật nhận", ANY),
+                new SubInput("ID vật phẩm", NUMERIC),
+                new SubInput("Chuỗi option: IDiParamvIDiParam", ANY),
+                new SubInput("Số lượng cần gửi", NUMERIC));
     }
-     public void createFormSenditem3(Player pl) {
-        createForm(pl, SEND_ITEM_OP_VIP, "BUFF VIP", new SubInput("Tên người chơi", ANY), new SubInput("Id Item", ANY),
-                new SubInput("Chuỗi option vd : 50-20v30-1", ANY), new SubInput("Số lượng", ANY));
+    public void createFormSenditem3(Player pl) {
+        createForm(pl, SEND_ITEM_OP_VIP,
+                "Buff item nhiều option: mỗi option là ID-Param, ngăn cách bằng v. Ví dụ: 50-20v30-1.",
+                new SubInput("Tên nhân vật nhận (đang online)", ANY),
+                new SubInput("ID vật phẩm", NUMERIC),
+                new SubInput("Chuỗi option: ID-ParamvID-Param", ANY),
+                new SubInput("Số lượng cần gửi", NUMERIC));
     }
-     public void createFormSenditem4(Player pl) {
-    createForm(pl, SEND_ITEM_OP_VIP1, "BUFF VIP",
-            new SubInput("Id Item", ANY),
-            new SubInput("Chuỗi option vd : 50-20v30-1", ANY),
-            new SubInput("Số lượng", ANY));
-}
+
+    public void createFormSenditem4(Player pl) {
+        createForm(pl, SEND_ITEM_OP_VIP1,
+                "Buff item cho bạn: mỗi option là ID-Param, ngăn cách bằng v. Ví dụ: 50-20v30-1.",
+                new SubInput("ID vật phẩm", NUMERIC),
+                new SubInput("Chuỗi option: ID-ParamvID-Param", ANY),
+                new SubInput("Số lượng cần nhận", NUMERIC));
+    }
 
 
     public void BuffVND(Player pl) {
@@ -1765,13 +1779,14 @@ public class Input {
     }
 
     public void createFormSenditem2(Player pl) {
-        createForm(pl, SEND_ITEM_SKH, "Buff SKH Option V2",
-                new SubInput("Tên người chơi", ANY),
-                new SubInput("ID Trang Bị", NUMERIC),
-                new SubInput("ID Option SKH 127 > 135", NUMERIC),
-                new SubInput("ID Option Bonus", NUMERIC),
-                new SubInput("Param", NUMERIC),
-                new SubInput("Số lượng", NUMERIC));
+        createForm(pl, SEND_ITEM_SKH,
+                "Buff set SKH: ID SKH từ 127 đến 135; nhập thêm option và param nếu muốn gắn chỉ số phụ.",
+                new SubInput("Tên nhân vật nhận (đang online)", ANY),
+                new SubInput("ID vật phẩm trang bị", NUMERIC),
+                new SubInput("ID option SKH (127-135)", NUMERIC),
+                new SubInput("ID option phụ (VD: 141)", NUMERIC),
+                new SubInput("Param của option phụ", NUMERIC),
+                new SubInput("Số lượng cần gửi", NUMERIC));
     }
 
     public static class SubInput {

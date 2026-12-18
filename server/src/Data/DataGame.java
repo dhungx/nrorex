@@ -28,7 +28,7 @@ public class DataGame {
     public static byte vsData = 9;
     public static byte vsMap = 2;
     public static byte vsSkill = 1;
-    public static byte vsItem = 5;
+    public static byte vsItem = 7;
     public static int vsRes = 4;
 
     public static String LINK_IP_PORT = "LOCAL:127.0.0.1:14445:0,0,0";

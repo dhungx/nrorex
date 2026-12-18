@@ -756,6 +756,29 @@ CREATE TABLE `caption` (
 -- Đang đổ dữ liệu cho bảng `caption`
 --
 
+INSERT INTO `caption` (`id`, `earth`, `saiya`, `namek`, `power`) VALUES
+(1, 'Tân thủ', 'Tân thủ', 'Tân thủ', 1000),
+(2, 'Tập sự sơ cấp', 'Tập sự sơ cấp', 'Tập sự sơ cấp', 3000),
+(3, 'Tập sự trung cấp', 'Tập sự trung cấp', 'Tập sự trung cấp', 15000),
+(4, 'Tập sự cao cấp', 'Tập sự cao cấp', 'Tập sự cao cấp', 40000),
+(5, 'Tân binh', 'Tân binh', 'Tân binh', 90000),
+(6, 'Chiến binh', 'Chiến binh', 'Chiến binh', 170000),
+(7, 'Chiến binh cao cấp', 'Chiến binh cao cấp', 'Chiến binh cao cấp', 340000),
+(8, 'Vệ binh', 'Vệ binh', 'Vệ binh', 700000),
+(9, 'Vệ binh hoàng gia', 'Vệ binh hoàng gia', 'Vệ binh hoàng gia', 1500000),
+(10, 'Siêu nhân cấp 1', 'Siêu Xayda cấp 1', 'Siêu Namếc cấp 1', 15000000),
+(11, 'Siêu nhân cấp 2', 'Siêu Xayda cấp 2', 'Siêu Namếc cấp 2', 150000000),
+(12, 'Siêu nhân cấp 3', 'Siêu Xayda cấp 3', 'Siêu Namếc cấp 3', 1500000000),
+(13, 'Siêu nhân cấp 4', 'Siêu Xayda cấp 4', 'Siêu Namếc cấp 4', 5000000000),
+(14, 'Thần Trái Đất cấp 1', 'Thần Xayda cấp 1', 'Thần Namếc cấp 1', 10000000000),
+(15, 'Thần Trái Đất cấp 2', 'Thần Xayda cấp 2', 'Thần Namếc cấp 2', 40000000000),
+(16, 'Thần Trái Đất cấp 3', 'Thần Xayda cấp 3', 'Thần Namếc cấp 3', 50010000000),
+(17, 'Giới Vương Thần cấp 1', 'Giới Vương Thần cấp 1', 'Giới Vương Thần cấp 1', 60010000000),
+(18, 'Giới Vương Thần cấp 2', 'Giới Vương Thần cấp 2', 'Giới Vương Thần cấp 2', 70010000000),
+(19, 'KaioShin', 'KaioShin', 'KaioShin', 80010000000),
+(20, 'KaioShin cấp 2', 'KaioShin cấp 2', 'KaioShin cấp 2', 90010000000),
+(21, 'Chưa update', 'Chưa update', 'Chưa update', 100010000000);
+
 
 -- --------------------------------------------------------
 

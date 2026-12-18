@@ -503,6 +503,15 @@ public void respawn() {
     this.hasPlayerAttackSinceSpawn = false;
 }
 
+    private void retrySpawnWhenNoZoneIsAvailable() {
+        this.currentLevel = -1;
+        this.secondsRest = 10;
+        this.lastTimeRest = System.currentTimeMillis();
+        this.zone = null;
+        this.lastZone = null;
+        this.changeStatus(BossStatus.REST);
+    }
+
 //    @Override
 //    public void joinMap() {
 //        if (zoneFinal != null) {
@@ -647,9 +656,7 @@ public void joinMap() {
                         if (zoneid < this.zone.map.zones.size()) {
                             this.zone = this.zone.map.zones.get(zoneid);
                         } else {
-                            this.changeStatus(BossStatus.REST);
-                            this.zone = null;
-                            this.lastZone = null;
+                            this.retrySpawnWhenNoZoneIsAvailable();
                             return;
                         }
 
@@ -688,9 +695,7 @@ public void joinMap() {
                             if (zoneid < this.zone.map.zones.size()) {
                                 this.zone = this.zone.map.zones.get(zoneid);
                             } else {
-                                this.changeStatus(BossStatus.REST);
-                                this.zone = null;
-                                this.lastZone = null;
+                                this.retrySpawnWhenNoZoneIsAvailable();
                                 return;
                             }
                         }
@@ -711,10 +716,7 @@ public void joinMap() {
                         if (zoneid < this.zone.map.zones.size()) {
                             this.zone = this.zone.map.zones.get(zoneid);
                         } else {
-                            // nếu từ khu 1 trở đi không còn khu hợp lệ thì nghỉ spawn
-                            this.changeStatus(BossStatus.REST);
-                            this.zone = null;
-                            this.lastZone = null;
+                            this.retrySpawnWhenNoZoneIsAvailable();
                             return;
                         }
                     }
