@@ -36,7 +36,7 @@ if [[ ! -f "$SERVER/out/.compiled" ]] || find "$SERVER/src" -name '*.java' -newe
   echo 'Compiling the game server...'
   mkdir -p "$SERVER/out"
   (cd "$SERVER" && find src -name '*.java' -print > sources.txt)
-  (cd "$SERVER" && "$ROOT/runtime/java/bin/javac" -encoding UTF-8 -cp 'lib/*' -d out @sources.txt) || { echo 'Compile failed; see the messages above.'; exit 1; }
+  (cd "$SERVER" && "$ROOT/runtime/java/bin/javac" -encoding UTF-8 -cp 'lib/*' -processorpath 'lib/lombok-1.18.48.jar' -d out @sources.txt) || { echo 'Compile failed; see the messages above.'; exit 1; }
   touch "$SERVER/out/.compiled"
 fi
 

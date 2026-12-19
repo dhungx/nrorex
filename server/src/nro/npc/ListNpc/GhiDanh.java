@@ -261,38 +261,38 @@ public class GhiDanh extends Npc {
 
             } else if (this.mapId == 129) {
 
-                // Bá» reset goldChallenge/rubyChallenge vÃ¬ khÃ´ng dÃ¹ng ná»¯a
+                // Reset lượt thi đấu vào ngày mới.
                 if (Util.isAfterMidnight(pl.lastTimePKDHVT23)) {
                     pl.levelWoodChest = 0;
                 }
 
                 if (pl.levelWoodChest == 0) {
                     menuselect = new String[]{
-                            "HÆ°á»›ng\ndáº«n\nthÃªm",
-                            "Thi Ä‘áº¥u\n1 Thá»i vÃ ng",
-                            "Vá»\nÄáº¡i Há»™i\nVÃµ Thuáº­t"
+                            "Hướng\ndẫn\nthêm",
+                            "Thi đấu\n1 Thỏi vàng",
+                            "Về\nĐại Hội\nVõ Thuật"
                     };
                 } else {
                     menuselect = new String[]{
-                            "HÆ°á»›ng\ndáº«n\nthÃªm",
-                            "Thi Ä‘áº¥u\n1 Thá»i vÃ ng",
-                            "Nháº­n\nthÆ°á»Ÿng\nRÆ°Æ¡ng Cáº¥p\n" + pl.levelWoodChest,
-                            "Vá»\nÄáº¡i Há»™i\nVÃµ Thuáº­t"
+                            "Hướng\ndẫn\nthêm",
+                            "Thi đấu\n1 Thỏi vàng",
+                            "Nhận\nthưởng\nRương Cấp\n" + pl.levelWoodChest,
+                            "Về\nĐại Hội\nVõ Thuật"
                     };
                 }
 
                 this.createOtherMenu(pl, ConstNpc.BASE_MENU,
-                        "Äáº¡i há»™i vÃµ thuáº­t láº§n thá»© 23\n"
-                                + "Diá»…n ra báº¥t ká»ƒ ngÃ y Ä‘Ãªm, ngÃ y nghá»‰, ngÃ y lá»…\n"
-                                + "Pháº§n thÆ°á»Ÿng vÃ´ cÃ¹ng quÃ½ giÃ¡\n"
-                                + "Nhanh chÃ³ng tham gia nÃ o",
-                        menuselect, "Tá»« chá»‘i");
+                        "Đại hội võ thuật lần thứ 23\n"
+                                + "Diễn ra bất kể ngày đêm, ngày nghỉ, ngày lễ\n"
+                                + "Phần thưởng vô cùng quý giá\n"
+                                + "Nhanh chóng tham gia nào",
+                        menuselect, "Từ chối");
 
             } else if (this.mapId == 42 || this.mapId == 43 || this.mapId == 44) {
                 this.createOtherMenu(pl, ConstNpc.BASE_MENU,
-                        "TÃ­nh Ä‘iá»ƒm mÃ¡y Ä‘áº¥m nÃ o cÃ¡c thÃ­ sinh\n"
-                                + "MÃ¡y Ä‘áº¥m Ä‘áº±ng kia khÃ´ng pháº£i tÃ´i.",
-                        "Top 100\nTrÃ¡i Ä‘áº¥t", "Top 100\nNamáº¿c", "Top 100\nXayda", "Xem Ä‘iá»ƒm", "ÄÃ³ng");
+                        "Tính điểm máy đấm nào các thí sinh\n"
+                                + "Máy đấm đằng kia không phải tôi.",
+                        "Top 100\nTrái Đất", "Top 100\nNamec", "Top 100\nXayda", "Xem điểm", "Đóng");
             } else {
                 super.openBaseMenu(pl);
             }
@@ -358,23 +358,23 @@ public class GhiDanh extends Npc {
                 case ConstNpc.BASE_MENU: {
                     if (player.levelWoodChest == 0) {
                         switch (select) {
-                            case 0: // HÆ°á»›ng dáº«n
+                            case 0: // Hướng dẫn
                                 NpcService.gI().createTutorial(player, tempId, this.avartar, ConstNpc.NPC_DHVT23);
                                 break;
 
-                            case 1: // Thi Ä‘áº¥u 1 thá»i vÃ ng
+                            case 1: // Thi đấu 1 thỏi vàng
                                 if (player.levelWoodChest != 12) {
                                     if (InventoryService.gI().finditemWoodChest(player)) {
                                         if (truThoiVang(player, SO_THOI_VANG_MOI_LAN)) {
                                             The23rdMartialArtCongressService.gI().startChallenge(player);
                                         } else {
-                                            Service.gI().sendThongBao(player, "Báº¡n cáº§n " + SO_THOI_VANG_MOI_LAN + " Thá»i vÃ ng Ä‘á»ƒ thi Ä‘áº¥u");
+                                            Service.gI().sendThongBao(player, "Bạn cần " + SO_THOI_VANG_MOI_LAN + " Thỏi vàng để thi đấu");
                                         }
                                     } else {
-                                        Service.gI().sendThongBao(player, "HÃ£y má»Ÿ rÆ°Æ¡ng bÃ¡u váº­t trÆ°á»›c");
+                                        Service.gI().sendThongBao(player, "Hãy mở rương báu vật trước");
                                     }
                                 } else {
-                                    Service.gI().sendThongBao(player, "Báº¡n Ä‘Ã£ vÃ´ Ä‘á»‹ch giáº£i. Vui lÃ²ng chá» Ä‘áº¿n ngÃ y mai");
+                                    Service.gI().sendThongBao(player, "Bạn đã vô địch giải. Vui lòng chờ đến ngày mai");
                                 }
                                 break;
 
@@ -385,7 +385,7 @@ public class GhiDanh extends Npc {
 
                     } else {
                         switch (select) {
-                            case 0: // HÆ°á»›ng dáº«n
+                            case 0: // Hướng dẫn
                                 NpcService.gI().createTutorial(player, tempId, this.avartar, ConstNpc.NPC_DHVT23);
                                 break;
 
@@ -395,22 +395,22 @@ public class GhiDanh extends Npc {
                                         if (truThoiVang(player, SO_THOI_VANG_MOI_LAN)) {
                                             The23rdMartialArtCongressService.gI().startChallenge(player);
                                         } else {
-                                            Service.gI().sendThongBao(player, "Báº¡n cáº§n " + SO_THOI_VANG_MOI_LAN + " Thá»i vÃ ng Ä‘á»ƒ thi Ä‘áº¥u");
+                                            Service.gI().sendThongBao(player, "Bạn cần " + SO_THOI_VANG_MOI_LAN + " Thỏi vàng để thi đấu");
                                         }
                                     } else {
-                                        Service.gI().sendThongBao(player, "HÃ£y má»Ÿ rÆ°Æ¡ng bÃ¡u váº­t trÆ°á»›c");
+                                        Service.gI().sendThongBao(player, "Hãy mở rương báu vật trước");
                                     }
                                 } else {
-                                    Service.gI().sendThongBao(player, "Báº¡n Ä‘Ã£ vÃ´ Ä‘á»‹ch giáº£i. Vui lÃ²ng chá» Ä‘áº¿n ngÃ y mai");
+                                    Service.gI().sendThongBao(player, "Bạn đã vô địch giải. Vui lòng chờ đến ngày mai");
                                 }
                                 break;
 
-                            case 2: // Nháº­n thÆ°á»Ÿng
+                            case 2: // Nhận thưởng
                                 this.createOtherMenu(player, 1,
-                                        "Pháº§n thÆ°á»Ÿng cá»§a báº¡n Ä‘ang á»Ÿ cáº¥p " + player.levelWoodChest + " / 12\n"
-                                                + "Má»—i ngÃ y chá»‰ Ä‘Æ°á»£c nháº­n Ä‘Æ°á»£c nháº­n thÆ°á»Ÿng 1 láº§n\n"
-                                                + "báº¡n cÃ³ cháº¯c sáº½ nháº­n pháº§n thÆ°á»Ÿng ngay bÃ¢y giá»?",
-                                        "OK", "Tá»« chá»‘i");
+                                        "Phần thưởng của bạn đang ở cấp " + player.levelWoodChest + " / 12\n"
+                                                + "Mỗi ngày chỉ được nhận thưởng 1 lần\n"
+                                                + "Bạn có chắc muốn nhận phần thưởng ngay bây giờ?",
+                                        "OK", "Từ chối");
                                 break;
 
                             case 3: 
@@ -436,13 +436,13 @@ public class GhiDanh extends Npc {
                                 player.lastTimeRewardWoodChest = System.currentTimeMillis();
 
                                 NpcService.gI().createMenuConMeo(player, -1, -1,
-                                        "Báº¡n nháº­n Ä‘Æ°á»£c\n|1|RÆ°Æ¡ng Gá»—\n|2|Giáº¥u bÃªn trong nhiá»u váº­t pháº©m quÃ½ giÃ¡",
+                                        "Bạn nhận được\n|1|Rương Gỗ\n|2|Giấu bên trong nhiều vật phẩm quý giá",
                                         "OK");
                             } else {
-                                this.npcChat(player, "HÃ nh trang Ä‘Ã£ Ä‘áº§y, cáº§n má»™t Ã´ trá»‘ng trong hÃ nh trang Ä‘á»ƒ nháº­n váº­t pháº©m");
+                                this.npcChat(player, "Hành trang đã đầy, cần một ô trống để nhận vật phẩm");
                             }
                         } else {
-                            Service.gI().sendThongBao(player, "HÃ£y má»Ÿ rÆ°Æ¡ng bÃ¡u váº­t trÆ°á»›c");
+                            Service.gI().sendThongBao(player, "Hãy mở rương báu vật trước");
                         }
                     }
                     break;
