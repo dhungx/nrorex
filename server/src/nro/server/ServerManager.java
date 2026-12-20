@@ -110,7 +110,7 @@ public class ServerManager {
     public static final Map CLIENTS = new HashMap();
 
     public static String NAME = "NROANWIN";
-    public static String IP = "103.10.198.119";
+    public static String IP = "100.80.44.27";
     public static int PORT = 14445;
 
     public static String DOMAIN = "NROANWIN.VN";
