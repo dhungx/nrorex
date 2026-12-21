@@ -69,7 +69,7 @@ public class Santa extends Npc {
                     "Cửa hàng",
                     "Mở rộng\nHành trang\nRương đồ",
 //                    "Nhập mã\nquà tặng",
-                    "Shop\nANWIN",
+                    "Shop\nREX",
 //                    "Tiệm\nHớt tóc",
                     "Danh\nhiệu",
                     "Kiểm tra\nGiao dịch\n1 ngọc"
