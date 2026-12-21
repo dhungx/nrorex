@@ -9406,6 +9406,9 @@ CREATE TABLE `notify` (
 -- Đang đổ dữ liệu cho bảng `notify`
 --
 
+INSERT INTO `notify` (`id`, `name`, `text`) VALUES
+(3, '3. ADMIN', 'Mọi thắc mắc liên hệ admin hoặc vào box Zalo để được giải đáp');
+
 
 -- --------------------------------------------------------
 
