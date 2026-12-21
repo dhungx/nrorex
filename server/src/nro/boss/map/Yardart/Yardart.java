@@ -79,6 +79,21 @@ public abstract class Yardart extends Boss {
         }
     }
 
+    @Override
+    protected void checkAutoResetBySecondsRest() {
+        if (this.zone == null || this.isDie() || this.secondsRest <= 0 || !this.hasPlayerAttackSinceSpawn) {
+            return;
+        }
+
+        // Yardrat bosses use a 1-second respawn delay after death. Do not reuse
+        // that delay as an idle despawn timer while players are farming them.
+        long idleTimeout = Math.max(this.secondsRest * 1000L, 5 * 60 * 1000L);
+        if (this.lastTimePlayerAttack > 0
+                && System.currentTimeMillis() - this.lastTimePlayerAttack >= idleTimeout) {
+            this.autoResetBossBecauseNoHunter();
+        }
+    }
+
     protected void init() {
         rewardRatio = 5;
     }
