@@ -220,10 +220,10 @@ public class CombineService {
                 break;
             case NANG_CAP_DO_HD:
                 NangCapDoHuyDiet.showInfoCombine(player);
-                break;    
+                break;
             case LAM_PHEP_NHAP_DA:
                 NhapDa.showInfoCombine(player);
-                break;       
+                break;
 
         }
     }
@@ -248,7 +248,7 @@ public class CombineService {
                 break;
             case NHAP_NGOC_RONG:
                 NhapNgocRong.nhapNgocRong(player, num == 1);
-                break;           
+                break;
             case NANG_CAP_VAT_PHAM:
                 NangCapVatPham.nangCapVatPham(player, num == 1);
                 break;
@@ -336,10 +336,10 @@ public class CombineService {
                 break;
             case NANG_CAP_DO_HD:
                 NangCapDoHuyDiet.startCombine(player);
-                break;  
+                break;
             case LAM_PHEP_NHAP_DA:
                 NhapDa.startCombine(player);
-                break;      
+                break;
 
         }
 
@@ -620,7 +620,7 @@ public class CombineService {
             case LAM_PHEP_NHAP_DA:
                 return "Ta sẽ phù phép\ncho 10 mảnh đá vụn\ntrở thành 1 đá nâng cấp";
             case NANG_CAP_KICH_HOAT:
-                return "Ta sẽ phù phép\nchế tạo trang bị Huỷ Diệt\nthành trang bị Kích Hoạt";
+                return "Ta sẽ dùng 2 món Huỷ Diệt\nđể chế tạo trang bị Kích Hoạt";
             case NANG_CAP_KICH_HOAT_VIP:
                 return "Ta sẽ phù phép\ntrang bị Hủy Diệt\nthành trang bị Kích Hoạt VIP";
             case GIA_HAN_VAT_PHAM:
@@ -643,7 +643,7 @@ public class CombineService {
                 return "Ta sẽ giúp con nâng cấp Đệ tử Bư\nthành Đệ Black với sức mạnh bóng tối tăng 40% hợp thể";
             case  NANG_CAP_DO_HD:
                 return "Ta sẽ giúp con nâng cấp Đồ thần lên Hủy diệt";
-                
+
             default:
                 return "";
         }
@@ -697,7 +697,7 @@ public class CombineService {
             case LAM_PHEP_NHAP_DA:
                 return "Vào hành trang\nChọn 10 mảnh đá vụn và 1 bình nước phép\nSau đó chọn 'Làm phép'";
             case NANG_CAP_KICH_HOAT:
-                return "Vào hành trang\nChọn 1 trang bị Huỷ Diệt \nSau đó chọn 'Nâng cấp'";
+                return "Vào hành trang\nChọn 2 trang bị Huỷ Diệt\nSau đó chọn 'Nâng cấp'";
             case NANG_CAP_KICH_HOAT_VIP:
                 // 🔥 FIXED: chỉ cần 1 món Thiên Sứ
                 return "Vào hành trang\nChọn 3 trang bị Hủy Diệt\nSau đó chọn 'Nâng cấp' để chế tạo trang bị Kích Hoạt VIP";
@@ -722,7 +722,7 @@ public class CombineService {
             case NANG_CAP_DE_TU:
                 return "Cần Đệ tử Mabư có sức mạnh trên 70 tỷ,\n5 món Thần Linh bất kỳ, 200 Thỏi vàng\nSau đó chọn 'Nâng cấp'";
             case NANG_CAP_DO_HD:
-                return "Cần 1 món thần linh với 2 tỉ vàng\nSau đó chọn 'Nâng cấp'";    
+                return "Cần 2 món Thần Linh với 2 tỉ vàng\nSau đó chọn 'Nâng cấp'";
             default:
                 return "";
         }

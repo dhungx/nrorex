@@ -22,13 +22,14 @@ public class NangCapDoHuyDiet {
 
     // ✅ Hiển thị thông tin nâng cấp
     public static void showInfoCombine(Player player) {
-        if (player.combine == null || player.combine.itemsCombine.size() != 1) {
-            Service.gI().sendThongBaoOK(player, "Cần 1 món Thần Linh để nâng cấp!");
+        if (player.combine == null || player.combine.itemsCombine.size() != 2) {
+            Service.gI().sendThongBaoOK(player, "Cần 2 món Thần Linh để nâng cấp!");
             return;
         }
 
         Item thanLinh = player.combine.itemsCombine.get(0);
-        if (!isDoThanLinh(thanLinh)) {
+        Item thanLinhSac = player.combine.itemsCombine.get(1);
+        if (!isDoThanLinh(thanLinh) || !isDoThanLinh(thanLinhSac)) {
             Service.gI().sendThongBaoOK(player, "Vật phẩm không hợp lệ, cần Thần Linh!");
             return;
         }
@@ -38,7 +39,7 @@ public class NangCapDoHuyDiet {
             return;
         }
 
-        String info = "Sử dụng 1 món Thần Linh và " + Util.formatNumber(GOLD_REQUIRE, FormatStyle.VIETNAMESE) + " vàng\n"
+        String info = "Sử dụng 2 món Thần Linh và " + Util.formatNumber(GOLD_REQUIRE, FormatStyle.VIETNAMESE) + " vàng\n"
                 + "để rèn thành Huỷ Diệt cùng loại và hành tinh.\n"
                 + "Tỉ lệ thành công: " + SUCCESS_RATE + "%.\n"
                 + "Thất bại chỉ trừ vàng, không mất đồ!";
@@ -48,13 +49,14 @@ public class NangCapDoHuyDiet {
 
     // ✅ Bắt đầu ghép
     public static void startCombine(Player player) {
-        if (player.combine == null || player.combine.itemsCombine.size() != 1) {
-            Service.gI().sendThongBao(player, "Cần 1 món Thần Linh để nâng cấp");
+        if (player.combine == null || player.combine.itemsCombine.size() != 2) {
+            Service.gI().sendThongBao(player, "Cần 2 món Thần Linh để nâng cấp");
             return;
         }
 
         Item thanLinh = player.combine.itemsCombine.get(0);
-        if (!isDoThanLinh(thanLinh)) {
+        Item thanLinhSac = player.combine.itemsCombine.get(1);
+        if (!isDoThanLinh(thanLinh) || !isDoThanLinh(thanLinhSac)) {
             Service.gI().sendThongBao(player, "Không phải trang bị Thần Linh!");
             return;
         }
@@ -77,6 +79,7 @@ public class NangCapDoHuyDiet {
             huyDiet.itemOptions.add(new ItemOption(30, 1));  // tăng sức mạnh
 
             InventoryService.gI().subQuantityItemsBag(player, thanLinh, 1);
+            InventoryService.gI().subQuantityItemsBag(player, thanLinhSac, 1);
             InventoryService.gI().addItemBag(player, huyDiet);
             InventoryService.gI().sendItemBag(player);
             CombineService.gI().sendEffectSuccessCombine(player);

@@ -46,7 +46,7 @@ public final class Sender implements Runnable {
                         message.cleanup();
                     }
                 }
-                TimeUnit.MILLISECONDS.sleep(33); //~30FPS
+                TimeUnit.MICROSECONDS.sleep(16_667); //~60Hz
             }
         } catch (Exception ignored) {
         }

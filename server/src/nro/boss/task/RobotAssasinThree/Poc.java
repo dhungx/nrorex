@@ -60,23 +60,10 @@ public class Poc extends Boss {
         }
 
         // ================== 2. Đồ Thần Linh ==================
-        if (Util.isTrue(1, 100)) {
+        if (Util.isTrue(1, 155)) {
             short[] thanLinh = {555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567};
             short itemId = thanLinh[Util.nextInt(0, thanLinh.length - 1)];
             dropCustomItem(itemId, x, y, plKill);
-        }
-
-        // ================== 3. Ngọc Rồng ==================
-        if (Util.isTrue(1, 10)) {
-            ItemMap nr3 = new ItemMap(this.zone, (short) 15, 1,
-                    x + Util.nextInt(-15, 15), y, plKill.id);
-            Service.gI().dropItemMap(zone, nr3);
-        }
-
-        if (Util.isTrue(1, 100)) {
-            ItemMap nr3 = new ItemMap(this.zone, (short) 14, 1,
-                    x + Util.nextInt(-15, 15), y, plKill.id);
-            Service.gI().dropItemMap(zone, nr3);
         }
 
         // ================== 4. Vàng luôn rơi ==================

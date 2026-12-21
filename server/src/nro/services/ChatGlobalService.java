@@ -79,10 +79,10 @@ public class ChatGlobalService implements Runnable {
             return;
         }
 
-        if (player.inventory.ruby >= 500) {
+        if (player.inventory.gold >= 10_000_000L) {
             if (player.isFounder() || player.isQuanTriVien() || Util.canDoWithTime(player.iDMark.getLastTimeChatGlobal(), 30000)) {
                 if (player.isFounder() || player.isQuanTriVien() || player.nPoint.power > 2000000000) {
-                    player.inventory.subGemAndRuby(500);
+                    player.inventory.subGold(10_000_000L);
                     Service.gI().sendMoney(player);
                     player.iDMark.setLastTimeChatGlobal(System.currentTimeMillis());
                     waitingChat.add(new ChatGlobal(player, text.length() > 100 ? text.substring(0, 100) : text));
@@ -94,7 +94,7 @@ public class ChatGlobalService implements Runnable {
                         + TimeUtil.getTimeLeft(player.iDMark.getLastTimeChatGlobal(), 30));
             }
         } else {
-            Service.gI().sendThongBao(player, "Bạn không đủ Hồng Ngọc để chat thế giới");
+            Service.gI().sendThongBao(player, "Bạn cần 10 triệu vàng để chat thế giới");
         }
     }
 

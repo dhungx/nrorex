@@ -23,13 +23,14 @@ public class NangCapKichHoat {
 
     // ✅ Hiển thị thông tin nâng cấp
     public static void showInfoCombine(Player player) {
-        if (player.combine == null || player.combine.itemsCombine == null || player.combine.itemsCombine.size() != 1) {
-            Service.gI().sendThongBaoOK(player, "Cần 1 món trang bị Huỷ Diệt để nâng cấp!");
+        if (player.combine == null || player.combine.itemsCombine == null || player.combine.itemsCombine.size() != 2) {
+            Service.gI().sendThongBaoOK(player, "Cần 2 món trang bị Huỷ Diệt để nâng cấp!");
             return;
         }
 
         Item huyDiet = player.combine.itemsCombine.get(0);
-        if (!isDoHuyDiet(huyDiet)) {
+        Item huyDietSac = player.combine.itemsCombine.get(1);
+        if (!isDoHuyDiet(huyDiet) || !isDoHuyDiet(huyDietSac)) {
             Service.gI().sendThongBaoOK(player, "Vật phẩm không hợp lệ, cần Huỷ Diệt!");
             return;
         }
@@ -39,7 +40,7 @@ public class NangCapKichHoat {
             return;
         }
 
-        String text = "Cường hoá Huỷ Diệt sẽ tạo thành Kích Hoạt cùng hành tinh\n"
+        String text = "Cường hoá 2 món Huỷ Diệt sẽ tạo thành Kích Hoạt cùng hành tinh\n"
                 + "Cần " + Util.formatNumber(GOLD_REQUIRE, FormatStyle.VIETNAMESE) + " vàng\n"
                 + "Tỉ lệ thành công: 100%\n"
                 + "Nếu thất bại... (không có đâu 😎).";
@@ -49,13 +50,14 @@ public class NangCapKichHoat {
 
     // ✅ Tiến hành nâng cấp
     public static void startCombine(Player player) {
-        if (player.combine == null || player.combine.itemsCombine.size() != 1) {
-            Service.gI().sendThongBao(player, "Cần 1 Huỷ Diệt để nâng cấp");
+        if (player.combine == null || player.combine.itemsCombine.size() != 2) {
+            Service.gI().sendThongBao(player, "Cần 2 món Huỷ Diệt để nâng cấp");
             return;
         }
 
         Item huyDiet = player.combine.itemsCombine.get(0);
-        if (!isDoHuyDiet(huyDiet)) {
+        Item huyDietSac = player.combine.itemsCombine.get(1);
+        if (!isDoHuyDiet(huyDiet) || !isDoHuyDiet(huyDietSac)) {
             Service.gI().sendThongBao(player, "Đây không phải là trang bị Huỷ Diệt!");
             return;
         }
@@ -99,6 +101,7 @@ public class NangCapKichHoat {
 
         // ✅ Cập nhật hành trang
         InventoryService.gI().subQuantityItemsBag(player, huyDiet, 1);
+        InventoryService.gI().subQuantityItemsBag(player, huyDietSac, 1);
         InventoryService.gI().addItemBag(player, newItem);
         InventoryService.gI().sendItemBag(player);
         CombineService.gI().sendEffectSuccessCombine(player);

@@ -537,30 +537,18 @@ public class ChangeMapService {
             boolean nextMapIsMabu = MapService.gI().isMapMaBu12H(zoneJoin.map.mapId);
             boolean sameZone = pl.zone.map.mapId == zoneJoin.map.mapId;
             if (typeSpace == AUTO_SPACE_SHIP) {
-                // Không phát hiệu ứng tàu khi về map 0
-                if (zoneJoin.map.mapId == 0) {
-                    pl.iDMark.setIdSpaceShip(NON_SPACE_SHIP); // không có tàu
-
-                    // Hạ ngay xuống mặt đất để tránh treo camera
-                    int xSpawn;
-                    if (x != -1) {
-                        xSpawn = x;
-                    } else {
-                        xSpawn = (zoneJoin.map.mapWidth - 100 > 100)
+                // Chuyển thẳng xuống mặt đất, không gửi hoạt ảnh tàu cho client.
+                pl.iDMark.setIdSpaceShip(NON_SPACE_SHIP);
+                int xSpawn = x != -1 ? x
+                        : (zoneJoin.map.mapWidth - 100 > 100
                                 ? Util.nextInt(100, zoneJoin.map.mapWidth - 100)
-                                : 100;
-                    }
-                    int ground = zoneJoin.map.yPhysicInTop(xSpawn, 100);
-                    if (ground <= 0 || ground > zoneJoin.map.mapHeight) {
-                        ground = 432; // fallback an toàn
-                    }
-                    x = xSpawn;
-                    y = ground;
-                } else {
-                    // Các map khác vẫn giữ hiệu ứng tàu như cũ
-                    spaceShipArrive(pl, (byte) 0, pl.haveTennisSpaceShip ? TENNIS_SPACE_SHIP : DEFAULT_SPACE_SHIP);
-                    pl.iDMark.setIdSpaceShip(pl.haveTennisSpaceShip ? TENNIS_SPACE_SHIP : DEFAULT_SPACE_SHIP);
+                                : 100);
+                int ground = zoneJoin.map.yPhysicInTop(xSpawn, 100);
+                if (ground <= 0 || ground > zoneJoin.map.mapHeight) {
+                    ground = 432;
                 }
+                x = xSpawn;
+                y = ground;
             } else {
                 pl.iDMark.setIdSpaceShip(typeSpace);
             }
