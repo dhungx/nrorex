@@ -1458,7 +1458,10 @@ public class Mob {
     }
 
     private void dropItemKichHoat(Player player, Zone zone, int mapid, int x, int yEnd, List<ItemMap> list) {
-        if (MapService.gI().isMapUpSKH(mapid) && Util.isTrue(1, 12_500)) {
+        double tyLeMayMan = player.nPoint != null ? player.nPoint.tlMayman : 0;
+        boolean useCoBonLa = player.itemTime != null && player.itemTime.isUseCoBonLa;
+        if (MapService.gI().isMapUpSKH(mapid)
+                && Util.getChanceFromLuck(tyLeMayMan, 1, 89_700, useCoBonLa)) {
             list.add(createItemKichHoat(zone, player, x, yEnd, true));
         }
     }
