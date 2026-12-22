@@ -15,6 +15,8 @@ import nro.skill.Skill;
 
 public class TaskTauPayPay extends Boss {
 
+    private final Player taskPlayer;
+
     public TaskTauPayPay(Player pl, int bossID, Zone zone, int dame, int x, int y) throws Exception {
         super(bossID, new BossData(
                 "Tàu Pảy Pảy", // name
@@ -40,6 +42,7 @@ public class TaskTauPayPay extends Boss {
                 5 // second rest
         ));
 
+        this.taskPlayer = pl;
         this.zone = zone;
         this.location.x = x;
         this.location.y = y;
@@ -84,11 +87,21 @@ public class TaskTauPayPay extends Boss {
 
     @Override
     public void update() {
-        super.update();
-
-        if (this.zone != null && this.zone.getNumOfPlayers() != 1) {
-            leaveMap();
+        // This quest boss stays until it is defeated. A temporary null zone during
+        // a map transition must not route it through the normal leave-map flow.
+        if (this.zone == null) {
+            return;
         }
+        super.update();
+    }
+
+    public boolean belongsTo(Player player) {
+        return this.taskPlayer == player;
+    }
+
+    @Override
+    protected void checkAutoResetBySecondsRest() {
+        // Quest boss must remain present until the player defeats it.
     }
 
     @Override
@@ -98,6 +111,9 @@ public class TaskTauPayPay extends Boss {
 
     @Override
     public void joinMap() {
+        if (this.zone == null) {
+            return;
+        }
         ChangeMapService.gI().changeMapBySpaceShip(this, this.zone, 775);
         this.changeStatus(BossStatus.CHAT_S);
     }

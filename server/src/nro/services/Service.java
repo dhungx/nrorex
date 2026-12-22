@@ -3570,12 +3570,28 @@ public class Service {
     }
 
     public void CallTauPayPay(Player player) {
+        if (player == null || player.zone == null) {
+            return;
+        }
+        int taskId = TaskService.gI().getIdTask(player);
+        if (taskId != ConstTask.TASK_9_0 && taskId != ConstTask.TASK_10_1) {
+            return;
+        }
+
         try {
+            for (QuanLiBoss.Boss existing : QuanLiBoss.Manager.BossManager.gI().getBosses()) {
+                if (existing instanceof TaskTauPayPay && ((TaskTauPayPay) existing).belongsTo(player)) {
+                    return;
+                }
+            }
             TaskTauPayPay taskTauPayPay = new TaskTauPayPay(player, BossID.TAUPAYPAY, player.zone, (int) (player.nPoint.hpMax), 775, 100);
             taskTauPayPay.nPoint.tlNeDon = 1;
             player.zone.load_Another_To_Me(player);
-            TaskService.gI().doneTask(player, ConstTask.TASK_9_1);
+            if (taskId == ConstTask.TASK_9_0) {
+                TaskService.gI().doneTask(player, ConstTask.TASK_9_1);
+            }
         } catch (Exception e) {
+            Utils.Logger.logException(Service.class, e);
         }
     }
 
