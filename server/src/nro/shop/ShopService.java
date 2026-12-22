@@ -862,7 +862,16 @@ public class ShopService {
             return;
         }
 
-        if (shop.typeShop == ShopService.NORMAL_SHOP) {
+        boolean santaGoldBarItem = "SANTA".equals(shop.tagName)
+                && (itemTempId == 878 || itemTempId == 879);
+        if (santaGoldBarItem) {
+            Item goldBar = InventoryService.gI().findItemBag(player, 457);
+            if (goldBar == null || !goldBar.isNotNullItem() || goldBar.quantity < is.cost) {
+                Service.gI().sendThongBao(player, "Bạn không đủ Thỏi vàng");
+                return;
+            }
+            InventoryService.gI().subQuantityItemsBag(player, goldBar, is.cost);
+        } else if (shop.typeShop == ShopService.NORMAL_SHOP) {
             if (!subMoneyByItemShop(player, is)) {
                 return;
             }
