@@ -101,7 +101,7 @@ public class TranhNgoc {
                 player.lastTimeUpdateBallWar = currentTime;
                 if (player.zone != null && player.zone.map.mapId == ConstTranhNgocNamek.MAP_ID) {
                     try {
-                        if (!isTimeStartWar() || (!player.zone.getPlayersFide().contains(player) && !player.zone.getPlayersCadic().contains(player))) {
+                        if (!isTimeStartWar() || !ensureRegisteredPlayerInZone(player)) {
                             kickOutOfMap(player);
                         }
                     } catch (Exception ex) {
@@ -118,6 +118,33 @@ public class TranhNgoc {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private boolean ensureRegisteredPlayerInZone(Player player) {
+        if (player == null || player.zone == null || player.iDMark == null) {
+            return false;
+        }
+
+        byte team = player.iDMark.getTranhNgoc();
+        if (team == 1) {
+            synchronized (playersCadic) {
+                if (!playersCadic.contains(player)) {
+                    return false;
+                }
+            }
+            player.zone.addPlayersCadic(player);
+            return true;
+        }
+        if (team == 2) {
+            synchronized (playersFide) {
+                if (!playersFide.contains(player)) {
+                    return false;
+                }
+            }
+            player.zone.addplayersFide(player);
+            return true;
+        }
+        return false;
     }
 
     private void kickOutOfMap(Player player) {
